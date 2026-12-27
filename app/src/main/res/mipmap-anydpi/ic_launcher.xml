@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Monochrome is the one Android tints when themed icons are on. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/awo_icon_back" />
+    <foreground android:drawable="@drawable/awo_icon_front" />
+    <monochrome android:drawable="@drawable/awo_icon_front" />
+</adaptive-icon>

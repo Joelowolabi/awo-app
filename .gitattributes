@@ -1,0 +1,2 @@
+# store every file byte for byte; the pages and tokens are generated and must not be rewritten
+* -text

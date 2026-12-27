@@ -1,0 +1,4 @@
+<resources>
+    <!-- Àwọ̀, written with combining marks so the embedded fonts can draw every part of it -->
+    <string name="app_name">A&#x300;wo&#x323;&#x300;</string>
+</resources>

@@ -1,0 +1,10 @@
+Àwọ̀
+Copyright 2026 Joel Owolabi
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The name Àwọ̀, its wordmark and its app icon are not covered by that licence. The files that draw them (awo_wordmark.xml,
+awo_splash_name.xml, awo_icon_front.xml, ui/intro/Mark.kt and ui/intro/Name.kt) are here so that the app builds. If you
+publish your own version, give it its own name, wordmark, icon and package name.
+
+What others made, and their licences, is in THIRD_PARTY.md.

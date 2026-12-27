@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Àwọ̀ icon pack v1.0 · 24 dp grid · 1.5 dp stroke. Tint with android:tint or Icon(tint=...) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M8.125,3.5H15.875A2.5,2.5 0 0,1 18.375,6V18A2.5,2.5 0 0,1 15.875,20.5H8.125A2.5,2.5 0 0,1 5.625,18V6A2.5,2.5 0 0,1 8.125,3.5z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

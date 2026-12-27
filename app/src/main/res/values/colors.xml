@@ -1,0 +1,6 @@
+<resources>
+    <!-- Navy, from the picture of the icon -->
+    <color name="awo_icon_back">#FF132237</color>
+    <!-- The mark's gold, for the opening animation -->
+    <color name="awo_icon_mark">#FFDEB871</color>
+</resources>

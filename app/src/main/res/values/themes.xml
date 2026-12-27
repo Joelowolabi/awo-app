@@ -1,0 +1,12 @@
+<resources>
+    <!-- Window background is Ground (N3) so there is no white flash before Compose draws. -->
+    <style name="Theme.Awo" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF0B0B0B</item>
+        <!-- The moment before the app draws: the name in the icon's gold on its navy, in light mode too. The opening
+             animation (ui/intro) takes the name over from here, so the splash screen's icon has no background of its own. -->
+        <item name="android:windowSplashScreenBackground">@color/awo_icon_back</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/awo_splash_name</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

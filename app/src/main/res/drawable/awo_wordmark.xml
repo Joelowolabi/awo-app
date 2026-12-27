@@ -1,0 +1,12 @@
+<!-- The wordmark, Aperture version, cropped to its edges. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="154dp" android:height="82.75dp" android:viewportWidth="616" android:viewportHeight="331">
+    <group android:translateX="-124.5" android:translateY="-121.5">
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M125.1 403L209.9 191.5L226.9 191.5L311.3 403L295.3 403L272.1 344.7L164.4 344.7L141.1 403ZM170.7 329.5L266.1 329.5L218.4 210.7Z"/>
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M322.5 251.5L338.5 251.5L386.2 380.6L433.1 251.5L446.5 251.5L493.4 380.6L541.1 251.5L557.4 251.5L501.4 403L487.4 403L439.8 270.9L392.3 403L378.3 403Z"/>
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M190.1 122.3L230.5 160.3L222.9 167.7L182.3 130.5Z"/>
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M633.5 184.7L673.9 222.7L666.3 230.1L625.7 192.9Z"/>
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M582.2 326.7a78.5 78.5 0 1 0 157 0a78.5 78.5 0 1 0 -157 0ZM597.5 326.7a63.2 63.2 0 1 0 126.4 0a63.2 63.2 0 1 0 -126.4 0Z"/>
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M649.7 440.2a11 11 0 1 0 22 0a11 11 0 1 0 -22 0Z"/>
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="4.2" android:strokeLineCap="round" android:pathData="M691.0 333.1L640.9 388.8M670.3 356.2L597.0 340.6M640.0 349.7L616.8 278.5M630.4 320.3L680.5 264.6M651.1 297.2L724.4 312.8M681.4 303.7L704.6 374.9"/>
+    </group>
+</vector>

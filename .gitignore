@@ -1,0 +1,17 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# Fetched by tools/models.py
+app/src/main/assets/models/
+
+# Never a signing key
+*.keystore
+*.jks

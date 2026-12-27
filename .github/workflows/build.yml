@@ -1,0 +1,78 @@
+# Tests and builds the app on every change. A tag such as v0.1.167 also signs it and publishes it as a release.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write      # for the release. A pull request from a fork gets read access and no secrets, whatever this says
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # The models go inside the app but not into git: fetched from where they are published, checked against fixed
+      # checksums, stored in 8 bits, and kept between builds.
+      - uses: actions/cache@v4
+        id: models
+        with:
+          path: app/src/main/assets/models
+          key: models-${{ hashFiles('tools/models.py', 'tools/shrink.py') }}
+
+      - name: Fetch the models
+        run: |
+          [ "${{ steps.models.outputs.cache-hit }}" = true ] || pip install -q --break-system-packages numpy==2.5.4 flatbuffers==25.12.19 ai-edge-litert==2.5.0
+          python3 tools/models.py
+
+      - name: Get the signing key
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          KEY: ${{ secrets.AWO_KEYSTORE }}
+        run: |
+          version=$(sed -n 's/^awo\.version=//p' gradle.properties)
+          [ "$GITHUB_REF_NAME" = "v0.1.$version" ] || { echo "::error::The tag is $GITHUB_REF_NAME, but gradle.properties says v0.1.$version"; exit 1; }
+          [ -n "$KEY" ] || { echo "::error::The secrets AWO_KEYSTORE and AWO_KEYSTORE_PASSWORD aren't set. See Releasing in the README"; exit 1; }
+          base64 -d <<< "$KEY" > "$RUNNER_TEMP/release.keystore"
+          echo "AWO_KEYSTORE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+
+      - name: Test and build
+        env:
+          AWO_KEYSTORE_PASSWORD: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.AWO_KEYSTORE_PASSWORD || '' }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon testReleaseUnitTest assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk awo.apk
+
+      # An APK signed with any other key could never update the one people have.
+      - name: Check who signed it
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          rm -f "$RUNNER_TEMP/release.keystore"
+          signer=$("$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs awo.apk | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)
+          [ "$signer" = acb0d49627964077ffd62128a3694badf159b788918174922281ea71fda22928 ] || { echo "::error::Signed by $signer, which is not Àwọ̀'s key"; exit 1; }
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" awo.apk --repo "$GITHUB_REPOSITORY" --title "Àwọ̀ ${GITHUB_REF_NAME#v}" --generate-notes
